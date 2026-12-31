@@ -23,7 +23,6 @@
       height: 100vh;
       height: 100dvh; /* Accounts for mobile browser bars */
       background-color: #000000;
-      background-image: url('Gemini_Generated_Gif_afa03855ba48976f.gif');
       background-position: center center;
       background-repeat: no-repeat;
       background-size: contain;
@@ -31,6 +30,16 @@
   </style>
 </head>
 <body>
-  <div class="hero" role="img" aria-label="Crunchy Napkin Sigil"></div>
+  <div class="hero" id="hero" role="img" aria-label="Crunchy Napkin"></div>
+
+  <script>
+    const gifs = [
+      'Gemini_Generated_Gif_afa03855ba48976f.gif',
+      'crunchy_napkin_loop_wireframe.gif'
+    ];
+
+    const randomGif = gifs[Math.floor(Math.random() * gifs.length)];
+    document.getElementById('hero').style.backgroundImage = `url('${encodeURI(randomGif)}')`;
+  </script>
 </body>
 </html>
