@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crunchy Napkin</title>
   <style>
+    /* Reset and full-viewport layout */
     * {
       margin: 0;
       padding: 0;
@@ -16,21 +17,136 @@
       height: 100%;
       background-color: #000000;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Smooth 0.5s transition between random background colors */
+      transition: background-color 0.5s ease;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    .hero {
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh; /* Accounts for mobile browser bars */
-      background-color: #000000;
-      background-image: url('crunchy-napkin-sigil-aligned2.png');
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-size: contain;
+    /* Fluid SVG scaling with continuous spin animation */
+    .sigil-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 90vmin;
+      max-height: 90vmin;
+      overflow: visible;
+      transform-origin: center center;
+      animation: sigil-spin 12s linear infinite;
+    }
+
+    /* Smooth 360-degree continuous rotation */
+    @keyframes sigil-spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Retro 80s chromatic aberration styling for the white letters */
+    .sigil-text {
+      font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 900;
+      fill: #ffffff;
+      text-anchor: middle;
+      dominant-baseline: central;
+      user-select: none;
+      filter: drop-shadow(-2.5px 0 0 rgba(0, 255, 255, 0.85))
+              drop-shadow(2.5px 0 0 rgba(255, 0, 255, 0.85));
+    }
+
+    /* Subtle retro chromatic aberration on the circle & pentagram strokes */
+    .sigil-stroke-cyan {
+      stroke: rgba(0, 255, 255, 0.55);
+      stroke-width: 4;
+      fill: none;
+      transform: translate(-2px, 0);
+    }
+
+    .sigil-stroke-magenta {
+      stroke: rgba(255, 0, 255, 0.55);
+      stroke-width: 4;
+      fill: none;
+      transform: translate(2px, 0);
+    }
+
+    .sigil-stroke-main {
+      stroke: #444444;
+      stroke-width: 4;
+      fill: none;
     }
   </style>
 </head>
 <body>
-  <div class="hero" role="img" aria-label="Crunchy Napkin Sigil"></div>
+  <div class="hero" role="img" aria-label="Crunchy Napkin Sigil">
+    <!-- Inline SVG recreation of the Crunchy Napkin sigil with transparent background -->
+    <svg class="sigil-svg" viewBox="0 0 600 660" xmlns="http://www.w3.org/2000/svg">
+      <!--
+        Circle centered at (300, 270) with radius 170.
+        Inverted pentagram vertices (angles measured clockwise from +x, standard SVG coords):
+          Bottom point (90 deg):        (300, 440)
+          Upper-left (-126 deg):        (200.1, 132.5)
+          Lower-right (18 deg):         (461.7, 322.5)
+          Lower-left (162 deg):         (138.3, 322.5)
+          Upper-right (-54 deg):        (399.9, 132.5)
+      -->
+
+      <!-- Cyan offset layer -->
+      <g class="sigil-stroke-cyan">
+        <circle cx="300" cy="270" r="170" />
+        <polygon points="300,440 200.1,132.5 461.7,322.5 138.3,322.5 399.9,132.5" stroke-linejoin="round" />
+      </g>
+
+      <!-- Magenta offset layer -->
+      <g class="sigil-stroke-magenta">
+        <circle cx="300" cy="270" r="170" />
+        <polygon points="300,440 200.1,132.5 461.7,322.5 138.3,322.5 399.9,132.5" stroke-linejoin="round" />
+      </g>
+
+      <!-- Main dark-grey linework -->
+      <g class="sigil-stroke-main">
+        <circle cx="300" cy="270" r="170" />
+        <polygon points="300,440 200.1,132.5 461.7,322.5 138.3,322.5 399.9,132.5" stroke-linejoin="round" />
+      </g>
+
+      <!-- Top letters: U and C -->
+      <text x="178" y="102" font-size="44" class="sigil-text">U</text>
+      <text x="422" y="102" font-size="44" class="sigil-text">C</text>
+
+      <!-- Inside top triangle: N -->
+      <text x="300" y="155" font-size="44" class="sigil-text">N</text>
+
+      <!-- Inside left/right arms: R and H -->
+      <text x="205" y="242" font-size="44" class="sigil-text">R</text>
+      <text x="395" y="242" font-size="44" class="sigil-text">H</text>
+
+      <!-- Far left/right points: C and Y -->
+      <text x="108" y="330" font-size="44" class="sigil-text">C</text>
+      <text x="492" y="330" font-size="44" class="sigil-text">Y</text>
+
+      <!-- Stacked below the circle: N / AP / KIN -->
+      <text x="300" y="486" font-size="46" class="sigil-text">N</text>
+      <text x="300" y="532" font-size="46" class="sigil-text">AP</text>
+      <text x="300" y="578" font-size="46" class="sigil-text" letter-spacing="4">KIN</text>
+    </svg>
+  </div>
+
+  <script>
+    /**
+     * Generates a random hex color and applies it to the document body background.
+     * The CSS transition smoothly fades between colors over 0.5 seconds.
+     */
+    function setRandomColor() {
+      const randomHex = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+      document.body.style.backgroundColor = randomHex;
+    }
+
+    // Set initial color immediately, then cycle every 1000ms (1 second)
+    setRandomColor();
+    setInterval(setRandomColor, 1000);
+  </script>
 </body>
 </html>
