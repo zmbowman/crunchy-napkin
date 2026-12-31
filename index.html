@@ -26,6 +26,10 @@
       background-position: center center;
       background-repeat: no-repeat;
       background-size: contain;
+      cursor: pointer;
+      touch-action: manipulation; /* Prevents double-tap zoom on phones */
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
   </style>
 </head>
@@ -33,13 +37,48 @@
   <div class="hero" id="hero" role="img" aria-label="Crunchy Napkin"></div>
 
   <script>
+    const hero = document.getElementById('hero');
+
     const gifs = [
       'Gemini_Generated_Gif_afa03855ba48976f.gif',
       'crunchy_napkin_loop_wireframe.gif'
     ];
 
-    const randomGif = gifs[Math.floor(Math.random() * gifs.length)];
-    document.getElementById('hero').style.backgroundImage = `url('${encodeURI(randomGif)}')`;
+    const secretImage = 'pyramid-logo-radiant-raised.jpg';
+
+    // Pick a random starting GIF on page load
+    const activeGif = gifs[Math.floor(Math.random() * gifs.length)];
+    hero.style.backgroundImage = `url('${encodeURI(activeGif)}')`;
+
+    // Preload the secret image so it appears instantly on double-tap/click
+    const preload = new Image();
+    preload.src = encodeURI(secretImage);
+
+    let lastTapTime = 0;
+    let revertTimer = null;
+
+    function triggerSecretImage() {
+      hero.style.backgroundImage = `url('${encodeURI(secretImage)}')`;
+
+      clearTimeout(revertTimer);
+      revertTimer = setTimeout(() => {
+        hero.style.backgroundImage = `url('${encodeURI(activeGif)}')`;
+      }, 3000);
+    }
+
+    function handleTapOrClick() {
+      const now = Date.now();
+      const timeSinceLastTap = now - lastTapTime;
+
+      if (timeSinceLastTap > 0 && timeSinceLastTap < 400) {
+        triggerSecretImage();
+        lastTapTime = 0; // Reset so a 3rd tap doesn't re-trigger immediately
+      } else {
+        lastTapTime = now;
+      }
+    }
+
+    hero.addEventListener('click', handleTapOrClick);
   </script>
 </body>
 </html>
