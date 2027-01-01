@@ -1,6 +1,6 @@
 # Crunchy Napkin
 
-The official home of the crunchy napkin (and crispy napkin).
+Always strive for max crunchiness.
 
 **Live site:** [https://crunchynapkin.com](https://crunchynapkin.com)
 
